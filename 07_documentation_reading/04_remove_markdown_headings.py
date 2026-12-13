@@ -7,24 +7,19 @@ from test_api.checks import run_test, format_err_msg, skip_test
 # DO NOT CHANGE CODE ABOVE THIS LINE
 
 def remove_mark_down_headings(markdown_heading):
+    return markdown_heading.lstrip("#").strip()
+
+
+
     """
-    This function should accept a string containing a markdown heading and return the text content without the hash tags and preceding space.
+    This function will take a string and remove any markdown headings from it. Markdown headings are defined by the number of # symbols at the start of the string. 
 
-    Markdown is a file format that is popular with developers. 
-    Our README files are written in this format. 
-    One way to define a heading in markdown is with between 1 and 6 #s.
+    For example, "# Heading 1" is a level 1 heading, "## Heading 2" is a level 2 heading, and so on.
 
-    # This is the Title
-    ## First Section
-    ### A sub heading in section 1
-    ## Second Section
+    Your function should remove all leading # symbols and any leading or trailing whitespace from the string.
 
-    Research an appropriate string method to achieve this. 
-    (There's one on this page that can do this https://docs.python.org/3/library/stdtypes.html#string-methods).
-    
+    Use the built-in str.lstrip() method to remove the # symbols and str.strip() to remove any leading or trailing whitespace.
     """
-
-    pass
 
 
 @run_test
@@ -33,7 +28,7 @@ def test_remove_single_mark_down_headings():
         format_err_msg("Title", remove_mark_down_headings("# Title"))
 
 
-@skip_test
+@run_test
 def test_remove_multiple_mark_down_headings():
     assert remove_mark_down_headings("## Sub Heading") == "Sub Heading", \
         format_err_msg(
